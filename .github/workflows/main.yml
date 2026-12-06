@@ -1,0 +1,19 @@
+name: Build Carrom APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - run: |
+          flutter create carrom_app
+          cp lib/main.dart carrom_app/lib/main.dart
+          cd carrom_app
+          flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carrom-master-apk
+          path: carrom_app/build/app/outputs/flutter-apk/app-debug.apk
